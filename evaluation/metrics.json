@@ -1,0 +1,1002 @@
+{
+  "dataset_sha256": "88959cc00d2a91335cbf02f268dba331e2d6868d6ed48e4bfdbea75add1f5e1d",
+  "questions_sha256": "90f0bdbf3490121e6312a492b222762149d930194f8a184f4131328cf74f626c",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "embedding_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "chunk_overlap": 100,
+  "candidate_k": 30,
+  "selection": "max(dev Hit@k - 0.5 * dev OOD accept), then MRR@k, then lower k and fewer chunks",
+  "runs": [
+    {
+      "parameters": {
+        "mode": "tfidf",
+        "chunk_size": 1100,
+        "top_k": 4,
+        "min_score": 0.18,
+        "lexical_min_score": null
+      },
+      "chunks": 4387,
+      "dev_utility": 0.8166666666666667,
+      "dev": {
+        "positive": 20,
+        "out_of_domain": 6,
+        "hit@1": 0.7,
+        "hit@3": 0.85,
+        "hit@4": 0.9,
+        "mrr@3": 0.7583333333333333,
+        "mrr@4": 0.7708333333333333,
+        "out_of_domain_accept_rate": 0.16666666666666666
+      },
+      "test": {
+        "positive": 16,
+        "out_of_domain": 6,
+        "hit@1": 0.5,
+        "hit@3": 0.625,
+        "hit@4": 0.625,
+        "mrr@3": 0.5520833333333334,
+        "mrr@4": 0.5520833333333334,
+        "out_of_domain_accept_rate": 0.16666666666666666
+      },
+      "test_predictions": [
+        {
+          "id": "hack-7",
+          "relevant": [
+            "doc_246",
+            "doc_338"
+          ],
+          "retrieved": [
+            "doc_233",
+            "doc_146",
+            "doc_099",
+            "doc_172"
+          ]
+        },
+        {
+          "id": "hack-33",
+          "relevant": [
+            "doc_261"
+          ],
+          "retrieved": [
+            "doc_261",
+            "doc_257",
+            "doc_257",
+            "doc_257"
+          ]
+        },
+        {
+          "id": "hack-67",
+          "relevant": [
+            "doc_007"
+          ],
+          "retrieved": [
+            "doc_007",
+            "doc_325",
+            "doc_007",
+            "doc_133"
+          ]
+        },
+        {
+          "id": "hack-70",
+          "relevant": [
+            "doc_149",
+            "doc_232"
+          ],
+          "retrieved": [
+            "doc_149",
+            "doc_065",
+            "doc_065",
+            "doc_232"
+          ]
+        },
+        {
+          "id": "hack-91",
+          "relevant": [
+            "doc_025",
+            "doc_275"
+          ],
+          "retrieved": [
+            "doc_025",
+            "doc_099",
+            "doc_343",
+            "doc_099"
+          ]
+        },
+        {
+          "id": "hack-104",
+          "relevant": [
+            "doc_106"
+          ],
+          "retrieved": [
+            "doc_106",
+            "doc_106",
+            "doc_106",
+            "doc_084"
+          ]
+        },
+        {
+          "id": "hack-111",
+          "relevant": [
+            "doc_017"
+          ],
+          "retrieved": [
+            "doc_017",
+            "doc_017",
+            "doc_014",
+            "doc_014"
+          ]
+        },
+        {
+          "id": "hack-128",
+          "relevant": [
+            "doc_014"
+          ],
+          "retrieved": [
+            "doc_189",
+            "doc_014",
+            "doc_134",
+            "doc_168"
+          ]
+        },
+        {
+          "id": "paraphrase-1",
+          "relevant": [
+            "doc_001"
+          ],
+          "retrieved": []
+        },
+        {
+          "id": "paraphrase-2",
+          "relevant": [
+            "doc_023",
+            "doc_074"
+          ],
+          "retrieved": [
+            "doc_023",
+            "doc_074",
+            "doc_023",
+            "doc_160"
+          ]
+        },
+        {
+          "id": "paraphrase-3",
+          "relevant": [
+            "doc_005"
+          ],
+          "retrieved": [
+            "doc_340",
+            "doc_320",
+            "doc_005",
+            "doc_143"
+          ]
+        },
+        {
+          "id": "paraphrase-4",
+          "relevant": [
+            "doc_029"
+          ],
+          "retrieved": [
+            "doc_079",
+            "doc_013",
+            "doc_079",
+            "doc_086"
+          ]
+        },
+        {
+          "id": "paraphrase-5",
+          "relevant": [
+            "doc_018"
+          ],
+          "retrieved": [
+            "doc_054",
+            "doc_054",
+            "doc_041",
+            "doc_084"
+          ]
+        },
+        {
+          "id": "paraphrase-6",
+          "relevant": [
+            "doc_335"
+          ],
+          "retrieved": [
+            "doc_335",
+            "doc_190",
+            "doc_126",
+            "doc_281"
+          ]
+        },
+        {
+          "id": "paraphrase-7",
+          "relevant": [
+            "doc_016"
+          ],
+          "retrieved": [
+            "doc_010"
+          ]
+        },
+        {
+          "id": "paraphrase-8",
+          "relevant": [
+            "doc_350"
+          ],
+          "retrieved": [
+            "doc_169",
+            "doc_008",
+            "doc_093"
+          ]
+        },
+        {
+          "id": "ood-test-1",
+          "relevant": [],
+          "retrieved": [
+            "doc_262"
+          ]
+        },
+        {
+          "id": "ood-test-2",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-3",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-4",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-5",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-6",
+          "relevant": [],
+          "retrieved": []
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "dense",
+        "chunk_size": 800,
+        "top_k": 4,
+        "min_score": 0.6,
+        "lexical_min_score": null
+      },
+      "chunks": 5799,
+      "dev_utility": 1.0,
+      "dev": {
+        "positive": 20,
+        "out_of_domain": 6,
+        "hit@1": 0.7,
+        "hit@3": 0.95,
+        "hit@4": 1.0,
+        "mrr@3": 0.825,
+        "mrr@4": 0.8375,
+        "out_of_domain_accept_rate": 0.0
+      },
+      "test": {
+        "positive": 16,
+        "out_of_domain": 6,
+        "hit@1": 0.5,
+        "hit@3": 0.625,
+        "hit@4": 0.6875,
+        "mrr@3": 0.5520833333333334,
+        "mrr@4": 0.5677083333333334,
+        "out_of_domain_accept_rate": 0.0
+      },
+      "test_predictions": [
+        {
+          "id": "hack-7",
+          "relevant": [
+            "doc_246",
+            "doc_338"
+          ],
+          "retrieved": [
+            "doc_246",
+            "doc_238",
+            "doc_146",
+            "doc_069"
+          ]
+        },
+        {
+          "id": "hack-33",
+          "relevant": [
+            "doc_261"
+          ],
+          "retrieved": [
+            "doc_081",
+            "doc_216",
+            "doc_261"
+          ]
+        },
+        {
+          "id": "hack-67",
+          "relevant": [
+            "doc_007"
+          ],
+          "retrieved": [
+            "doc_007",
+            "doc_007",
+            "doc_007",
+            "doc_007"
+          ]
+        },
+        {
+          "id": "hack-70",
+          "relevant": [
+            "doc_149",
+            "doc_232"
+          ],
+          "retrieved": [
+            "doc_331",
+            "doc_149",
+            "doc_149",
+            "doc_065"
+          ]
+        },
+        {
+          "id": "hack-91",
+          "relevant": [
+            "doc_025",
+            "doc_275"
+          ],
+          "retrieved": [
+            "doc_025",
+            "doc_025",
+            "doc_025",
+            "doc_025"
+          ]
+        },
+        {
+          "id": "hack-104",
+          "relevant": [
+            "doc_106"
+          ],
+          "retrieved": [
+            "doc_106",
+            "doc_106",
+            "doc_106",
+            "doc_084"
+          ]
+        },
+        {
+          "id": "hack-111",
+          "relevant": [
+            "doc_017"
+          ],
+          "retrieved": [
+            "doc_017",
+            "doc_247",
+            "doc_017",
+            "doc_177"
+          ]
+        },
+        {
+          "id": "hack-128",
+          "relevant": [
+            "doc_014"
+          ],
+          "retrieved": [
+            "doc_014",
+            "doc_134"
+          ]
+        },
+        {
+          "id": "paraphrase-1",
+          "relevant": [
+            "doc_001"
+          ],
+          "retrieved": []
+        },
+        {
+          "id": "paraphrase-2",
+          "relevant": [
+            "doc_023",
+            "doc_074"
+          ],
+          "retrieved": [
+            "doc_005",
+            "doc_005",
+            "doc_005",
+            "doc_023"
+          ]
+        },
+        {
+          "id": "paraphrase-3",
+          "relevant": [
+            "doc_005"
+          ],
+          "retrieved": [
+            "doc_336",
+            "doc_180",
+            "doc_336",
+            "doc_295"
+          ]
+        },
+        {
+          "id": "paraphrase-4",
+          "relevant": [
+            "doc_029"
+          ],
+          "retrieved": [
+            "doc_135"
+          ]
+        },
+        {
+          "id": "paraphrase-5",
+          "relevant": [
+            "doc_018"
+          ],
+          "retrieved": [
+            "doc_154",
+            "doc_238",
+            "doc_048",
+            "doc_246"
+          ]
+        },
+        {
+          "id": "paraphrase-6",
+          "relevant": [
+            "doc_335"
+          ],
+          "retrieved": [
+            "doc_335",
+            "doc_126",
+            "doc_335",
+            "doc_126"
+          ]
+        },
+        {
+          "id": "paraphrase-7",
+          "relevant": [
+            "doc_016"
+          ],
+          "retrieved": [
+            "doc_016",
+            "doc_016",
+            "doc_016",
+            "doc_016"
+          ]
+        },
+        {
+          "id": "paraphrase-8",
+          "relevant": [
+            "doc_350"
+          ],
+          "retrieved": [
+            "doc_180",
+            "doc_032"
+          ]
+        },
+        {
+          "id": "ood-test-1",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-2",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-3",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-4",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-5",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-6",
+          "relevant": [],
+          "retrieved": []
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "hybrid",
+        "chunk_size": 1100,
+        "top_k": 4,
+        "min_score": 0.6,
+        "lexical_min_score": 0.3
+      },
+      "chunks": 4387,
+      "dev_utility": 1.0,
+      "dev": {
+        "positive": 20,
+        "out_of_domain": 6,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@4": 1.0,
+        "mrr@3": 0.8666666666666666,
+        "mrr@4": 0.8666666666666666,
+        "out_of_domain_accept_rate": 0.0
+      },
+      "test": {
+        "positive": 16,
+        "out_of_domain": 6,
+        "hit@1": 0.5,
+        "hit@3": 0.625,
+        "hit@4": 0.6875,
+        "mrr@3": 0.5520833333333334,
+        "mrr@4": 0.5677083333333334,
+        "out_of_domain_accept_rate": 0.0
+      },
+      "test_predictions": [
+        {
+          "id": "hack-7",
+          "relevant": [
+            "doc_246",
+            "doc_338"
+          ],
+          "retrieved": [
+            "doc_246",
+            "doc_238",
+            "doc_146",
+            "doc_238"
+          ]
+        },
+        {
+          "id": "hack-33",
+          "relevant": [
+            "doc_261"
+          ],
+          "retrieved": [
+            "doc_081",
+            "doc_261"
+          ]
+        },
+        {
+          "id": "hack-67",
+          "relevant": [
+            "doc_007"
+          ],
+          "retrieved": [
+            "doc_007",
+            "doc_007",
+            "doc_007",
+            "doc_007"
+          ]
+        },
+        {
+          "id": "hack-70",
+          "relevant": [
+            "doc_149",
+            "doc_232"
+          ],
+          "retrieved": [
+            "doc_149",
+            "doc_331",
+            "doc_232",
+            "doc_149"
+          ]
+        },
+        {
+          "id": "hack-91",
+          "relevant": [
+            "doc_025",
+            "doc_275"
+          ],
+          "retrieved": [
+            "doc_025",
+            "doc_025",
+            "doc_025",
+            "doc_343"
+          ]
+        },
+        {
+          "id": "hack-104",
+          "relevant": [
+            "doc_106"
+          ],
+          "retrieved": [
+            "doc_106",
+            "doc_084",
+            "doc_106",
+            "doc_106"
+          ]
+        },
+        {
+          "id": "hack-111",
+          "relevant": [
+            "doc_017"
+          ],
+          "retrieved": [
+            "doc_017",
+            "doc_247",
+            "doc_177",
+            "doc_247"
+          ]
+        },
+        {
+          "id": "hack-128",
+          "relevant": [
+            "doc_014"
+          ],
+          "retrieved": [
+            "doc_134",
+            "doc_189",
+            "doc_014"
+          ]
+        },
+        {
+          "id": "paraphrase-1",
+          "relevant": [
+            "doc_001"
+          ],
+          "retrieved": []
+        },
+        {
+          "id": "paraphrase-2",
+          "relevant": [
+            "doc_023",
+            "doc_074"
+          ],
+          "retrieved": [
+            "doc_005",
+            "doc_005",
+            "doc_005",
+            "doc_023"
+          ]
+        },
+        {
+          "id": "paraphrase-3",
+          "relevant": [
+            "doc_005"
+          ],
+          "retrieved": [
+            "doc_336",
+            "doc_180",
+            "doc_336",
+            "doc_145"
+          ]
+        },
+        {
+          "id": "paraphrase-4",
+          "relevant": [
+            "doc_029"
+          ],
+          "retrieved": [
+            "doc_135"
+          ]
+        },
+        {
+          "id": "paraphrase-5",
+          "relevant": [
+            "doc_018"
+          ],
+          "retrieved": [
+            "doc_238",
+            "doc_154",
+            "doc_246",
+            "doc_206"
+          ]
+        },
+        {
+          "id": "paraphrase-6",
+          "relevant": [
+            "doc_335"
+          ],
+          "retrieved": [
+            "doc_335",
+            "doc_126",
+            "doc_335",
+            "doc_126"
+          ]
+        },
+        {
+          "id": "paraphrase-7",
+          "relevant": [
+            "doc_016"
+          ],
+          "retrieved": [
+            "doc_016",
+            "doc_016",
+            "doc_016",
+            "doc_016"
+          ]
+        },
+        {
+          "id": "paraphrase-8",
+          "relevant": [
+            "doc_350"
+          ],
+          "retrieved": [
+            "doc_032",
+            "doc_180"
+          ]
+        },
+        {
+          "id": "ood-test-1",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-2",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-3",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-4",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-5",
+          "relevant": [],
+          "retrieved": []
+        },
+        {
+          "id": "ood-test-6",
+          "relevant": [],
+          "retrieved": []
+        }
+      ]
+    }
+  ],
+  "article": {
+    "mode": "article",
+    "size": 800,
+    "min_score": 0.6,
+    "annotation_min_score": 0.54,
+    "dev": {
+      "positive": 20,
+      "out_of_domain": 6,
+      "hit@1": 0.7,
+      "hit@3": 0.95,
+      "hit@4": 1.0,
+      "mrr@3": 0.825,
+      "mrr@4": 0.8375,
+      "out_of_domain_accept_rate": 0.0
+    },
+    "dev_predictions": {
+      "hack-2": [
+        "doc_065",
+        "doc_083",
+        "doc_065",
+        "doc_065"
+      ],
+      "hack-6": [
+        "doc_148",
+        "doc_055",
+        "doc_327",
+        "doc_140"
+      ],
+      "hack-9": [
+        "doc_180",
+        "doc_282",
+        "doc_032",
+        "doc_180"
+      ],
+      "hack-13": [
+        "doc_022",
+        "doc_332",
+        "doc_022",
+        "doc_225"
+      ],
+      "hack-16": [
+        "doc_252",
+        "doc_056",
+        "doc_056",
+        "doc_056"
+      ],
+      "hack-21": [
+        "doc_178",
+        "doc_299",
+        "doc_299",
+        "doc_299"
+      ],
+      "hack-23": [
+        "doc_044",
+        "doc_010",
+        "doc_044",
+        "doc_010"
+      ],
+      "hack-26": [
+        "doc_304",
+        "doc_304",
+        "doc_304",
+        "doc_310"
+      ],
+      "hack-32": [
+        "doc_250",
+        "doc_164",
+        "doc_183",
+        "doc_175"
+      ],
+      "hack-38": [
+        "doc_226",
+        "doc_226",
+        "doc_226",
+        "doc_226"
+      ],
+      "hack-43": [
+        "doc_186",
+        "doc_186",
+        "doc_244",
+        "doc_186"
+      ],
+      "hack-47": [
+        "doc_318",
+        "doc_320",
+        "doc_318",
+        "doc_015"
+      ],
+      "hack-51": [
+        "doc_331",
+        "doc_079",
+        "doc_079",
+        "doc_079"
+      ],
+      "hack-58": [
+        "doc_011",
+        "doc_011",
+        "doc_281",
+        "doc_011"
+      ],
+      "hack-68": [
+        "doc_140",
+        "doc_247",
+        "doc_140",
+        "doc_247"
+      ],
+      "hack-76": [
+        "doc_250",
+        "doc_344",
+        "doc_344"
+      ],
+      "hack-80": [
+        "doc_073",
+        "doc_129",
+        "doc_073",
+        "doc_097"
+      ],
+      "hack-89": [
+        "doc_043",
+        "doc_008",
+        "doc_008",
+        "doc_008"
+      ],
+      "hack-96": [
+        "doc_314",
+        "doc_158",
+        "doc_314",
+        "doc_314"
+      ],
+      "hack-124": [
+        "doc_286",
+        "doc_350"
+      ],
+      "ood-dev-1": [],
+      "ood-dev-2": [],
+      "ood-dev-3": [],
+      "ood-dev-4": [],
+      "ood-dev-5": [],
+      "ood-dev-6": []
+    },
+    "test": {
+      "positive": 16,
+      "out_of_domain": 6,
+      "hit@1": 0.5625,
+      "hit@3": 0.9375,
+      "hit@4": 1.0,
+      "mrr@3": 0.7395833333333334,
+      "mrr@4": 0.7552083333333334,
+      "out_of_domain_accept_rate": 0.0
+    },
+    "test_predictions": {
+      "hack-7": [
+        "doc_246",
+        "doc_338",
+        "doc_238",
+        "doc_146"
+      ],
+      "hack-33": [
+        "doc_081",
+        "doc_216",
+        "doc_261"
+      ],
+      "hack-67": [
+        "doc_007",
+        "doc_007",
+        "doc_007",
+        "doc_007"
+      ],
+      "hack-70": [
+        "doc_331",
+        "doc_149",
+        "doc_149",
+        "doc_065"
+      ],
+      "hack-91": [
+        "doc_025",
+        "doc_025",
+        "doc_025",
+        "doc_025"
+      ],
+      "hack-104": [
+        "doc_106",
+        "doc_106",
+        "doc_106",
+        "doc_084"
+      ],
+      "hack-111": [
+        "doc_017",
+        "doc_247",
+        "doc_017",
+        "doc_177"
+      ],
+      "hack-128": [
+        "doc_014",
+        "doc_210",
+        "doc_134"
+      ],
+      "paraphrase-1": [
+        "doc_001"
+      ],
+      "paraphrase-2": [
+        "doc_005",
+        "doc_005",
+        "doc_005",
+        "doc_023"
+      ],
+      "paraphrase-3": [
+        "doc_336",
+        "doc_005",
+        "doc_180",
+        "doc_336"
+      ],
+      "paraphrase-4": [
+        "doc_135",
+        "doc_029"
+      ],
+      "paraphrase-5": [
+        "doc_154",
+        "doc_018",
+        "doc_238",
+        "doc_048"
+      ],
+      "paraphrase-6": [
+        "doc_335",
+        "doc_126",
+        "doc_335",
+        "doc_126"
+      ],
+      "paraphrase-7": [
+        "doc_016",
+        "doc_016",
+        "doc_016",
+        "doc_016"
+      ],
+      "paraphrase-8": [
+        "doc_180",
+        "doc_350",
+        "doc_032"
+      ],
+      "ood-test-1": [],
+      "ood-test-2": [],
+      "ood-test-3": [],
+      "ood-test-4": [],
+      "ood-test-5": [],
+      "ood-test-6": []
+    }
+  }
+}

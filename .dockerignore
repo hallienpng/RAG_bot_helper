@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!rag_bot/
+!knowledge_base/
+**/__pycache__/

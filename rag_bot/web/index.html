@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ФинГид — финансовый помощник</title>
+<link rel="stylesheet" href="/mint/mint.css">
+<script defer src="/mint/chat.js"></script>
+</head>
+<body>
+<div class="fin">
+<aside id="sidebar">
+<div class="brand"><span class="seal" data-icon="sprout"></span>ФинГид</div>
+<button class="new" data-new><span data-icon="plus"></span>Новый чат</button>
+<div class="label">История диалогов</div>
+<nav aria-label="История диалогов"></nav>
+</aside>
+<button class="veil" aria-label="Закрыть меню"></button>
+<main>
+<div class="bar">
+<button class="mobile" id="menu" aria-label="История диалогов" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+<strong>Финансовый помощник</strong>
+<label class="filter" hidden><span>Тема</span>
+<select id="topic-filter" aria-label="Фильтр по тегу"><option value="">Все темы</option></select>
+</label>
+<button class="mobile" data-new aria-label="Новый чат" data-icon="plus"></button>
+</div>
+<div class="body">
+<div class="hero"><h2>Здравствуйте!</h2><p>Помогу разобраться в финансах. Задайте вопрос или выберите один из популярных.</p><img src="/mint/coins.svg" alt="" class="art"></div>
+<div id="topics"><h3>Популярные вопросы</h3><div class="grid"></div></div>
+<div class="entry">
+<form class="compose">
+<input aria-label="Вопрос" placeholder="Задайте вопрос…" maxlength="4000" required autocomplete="off">
+<button class="send" aria-label="Отправить" data-icon="send"></button>
+</form>
+<div class="notice">Не указывайте личные данные и реквизиты карт</div>
+<div class="warn" role="status"></div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

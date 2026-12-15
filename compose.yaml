@@ -1,0 +1,52 @@
+services:
+  embed:
+    image: ollama/ollama:0.40.19
+    profiles: [embed]
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    ports: ["127.0.0.1:11558:11434"]
+    volumes: ["./data/ollama-embed:/root/.ollama/models"]
+  rag:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      FINANCE_DATASET: ${FINANCE_DATASET-data/train_data.csv}
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-tfidf}
+      MIN_SCORE: ${MIN_SCORE:-0.18}
+      LEXICAL_MIN_SCORE: ${LEXICAL_MIN_SCORE:-0.30}
+      CHUNK_SIZE: ${CHUNK_SIZE:-1100}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
+      TOP_K: ${TOP_K:-4}
+      EMBED_MODEL: ${EMBED_MODEL:-qwen3-embedding:0.6b}
+      EMBED_BATCH_SIZE: ${EMBED_BATCH_SIZE:-32}
+      ANNOTATION_MIN_SCORE: ${ANNOTATION_MIN_SCORE:-0.54}
+      RERANK_POOL: ${RERANK_POOL:-16}
+      PARENT_SIZE: ${PARENT_SIZE:-1450}
+      AUTO_TAGS: ${AUTO_TAGS:-0}
+      KEEP_BEST: ${KEEP_BEST:-1}
+      CANDIDATE_K: ${CANDIDATE_K:-30}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      OLLAMA_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
+      LLM_BACKEND: ${LLM_BACKEND:-openai}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+      LLM_MODEL: ${LLM_MODEL:-openrouter/free}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes: ["./data:/app/data", "./knowledge_base:/app/knowledge_base:ro", "./rag_bot/prompts:/app/rag_bot/prompts:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  webui:
+    image: ghcr.io/open-webui/open-webui@sha256:3b7c536d0441ffe9fe38f214f371d294e62e67d1d3dd8fe85bfda2a6379cfbe4
+    ports: ["127.0.0.1:3000:8080"]
+    environment:
+      OPENAI_API_BASE_URL: http://rag:8000/v1
+      OPENAI_API_KEY: local-rag
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_PERSISTENT_CONFIG: "false"
+      ENABLE_TITLE_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      OFFLINE_MODE: "true"
+      WEBUI_AUTH: "false"
+    volumes: ["chat:/app/backend/data"]
+    depends_on: [rag]
+volumes:
+  chat:

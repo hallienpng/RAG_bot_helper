@@ -1,0 +1,3918 @@
+{
+  "article": {
+    "metrics": {
+      "hit1": 25,
+      "hit4": 32,
+      "mrr4": 0.7801,
+      "chars": 2541,
+      "hit3200": 32,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 18,
+        "hit4": 23,
+        "mrr4": 0.8438
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 7,
+        "hit4": 9,
+        "mrr4": 0.6528
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 1431,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 2763,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_032",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 2670,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1666,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010",
+          "doc_010"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 1974,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 2,
+        "chars": 3110,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_331",
+          "doc_029",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 3525,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_084",
+          "doc_203",
+          "doc_115"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 0,
+        "chars": 2441,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_149",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 2672,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_299",
+          "doc_176",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 2696,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_237",
+          "doc_318",
+          "doc_318"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 2999,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_126",
+          "doc_335",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 4,
+        "chars": 3030,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_246",
+          "doc_238",
+          "doc_146",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2408,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_055",
+          "doc_056",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 3192,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_045",
+          "doc_005",
+          "doc_032"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1535,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010",
+          "doc_010"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 1,
+        "chars": 2528,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_202"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 2,
+        "chars": 2739,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 2303,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 1,
+        "chars": 3009,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_248",
+          "doc_224",
+          "doc_248"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 2,
+        "chars": 2661,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_237",
+          "doc_318",
+          "doc_318",
+          "doc_056"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 1,
+        "chars": 2525,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_129",
+          "doc_335",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 2,
+        "chars": 2606,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_338",
+          "doc_338",
+          "doc_146"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 1,
+        "chars": 2995,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 1,
+        "chars": 2388,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_011",
+          "doc_011",
+          "doc_228",
+          "doc_011"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 3,
+        "chars": 2524,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_136",
+          "doc_332",
+          "doc_022",
+          "doc_136"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 2856,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_044",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 2845,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_047",
+          "doc_051",
+          "doc_251"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 0,
+        "chars": 2857,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_097",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 1,
+        "chars": 2774,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_148",
+          "doc_055",
+          "doc_140",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 2926,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 2,
+        "chars": 2382,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_226",
+          "doc_223",
+          "doc_250"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 2646,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "tags": {
+    "metrics": {
+      "hit1": 24,
+      "hit4": 30,
+      "mrr4": 0.7384,
+      "chars": 2540,
+      "hit3200": 30,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 17,
+        "hit4": 22,
+        "mrr4": 0.8021
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 7,
+        "hit4": 8,
+        "mrr4": 0.6111
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 606,
+        "hit3200": true,
+        "tags": [
+          "Самозанятые"
+        ],
+        "documents": [
+          "doc_001"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 2763,
+        "hit3200": true,
+        "tags": [
+          "Долги",
+          "Займы"
+        ],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_032",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 2670,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 0,
+        "chars": 2941,
+        "hit3200": false,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 1974,
+        "hit3200": true,
+        "tags": [
+          "Инфляция"
+        ],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 2,
+        "chars": 3110,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_331",
+          "doc_029",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 3525,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_106",
+          "doc_084",
+          "doc_203",
+          "doc_115"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 0,
+        "chars": 2441,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_149",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 2672,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_299",
+          "doc_299",
+          "doc_176",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 2696,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_237",
+          "doc_318",
+          "doc_318"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 2999,
+        "hit3200": true,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_335",
+          "doc_126"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 4,
+        "chars": 3030,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_246",
+          "doc_238",
+          "doc_146",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2382,
+        "hit3200": true,
+        "tags": [
+          "Банки",
+          "Самозанятые"
+        ],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 3192,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_045",
+          "doc_005",
+          "doc_032"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1535,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010",
+          "doc_010"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 1,
+        "chars": 2528,
+        "hit3200": true,
+        "tags": [
+          "Инфляция"
+        ],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_202"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 2,
+        "chars": 2739,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 2303,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 1,
+        "chars": 3009,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_248",
+          "doc_224",
+          "doc_248"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 2,
+        "chars": 2661,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_237",
+          "doc_318",
+          "doc_318",
+          "doc_056"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 1,
+        "chars": 2525,
+        "hit3200": true,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_335",
+          "doc_129",
+          "doc_335",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 2,
+        "chars": 2606,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_338",
+          "doc_338",
+          "doc_338",
+          "doc_146"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 1,
+        "chars": 2995,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 1,
+        "chars": 2388,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_011",
+          "doc_011",
+          "doc_228",
+          "doc_011"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 3,
+        "chars": 2524,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_136",
+          "doc_332",
+          "doc_022",
+          "doc_136"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 2856,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_044",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 2845,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_065",
+          "doc_047",
+          "doc_051",
+          "doc_251"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 0,
+        "chars": 2857,
+        "hit3200": false,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_097",
+          "doc_097",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 1,
+        "chars": 2774,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_148",
+          "doc_055",
+          "doc_140",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 2926,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 0,
+        "chars": 1914,
+        "hit3200": false,
+        "tags": [
+          "Займы"
+        ],
+        "documents": [
+          "doc_223",
+          "doc_101",
+          "doc_250",
+          "doc_344"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 2600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 2646,
+        "hit3200": true,
+        "tags": [
+          "Банки",
+          "Вклады"
+        ],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "parent": {
+    "metrics": {
+      "hit1": 27,
+      "hit4": 32,
+      "mrr4": 0.8079,
+      "chars": 3750,
+      "hit3200": 31,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 19,
+        "hit4": 23,
+        "mrr4": 0.8646
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 8,
+        "hit4": 9,
+        "mrr4": 0.6944
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 2113,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 3282,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_032",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 5805,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1666,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010",
+          "doc_010"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 2519,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 2,
+        "chars": 5355,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_331",
+          "doc_029",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 5653,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_084",
+          "doc_203",
+          "doc_115"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 0,
+        "chars": 2581,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 2396,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 4081,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_237",
+          "doc_318"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 4179,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_126",
+          "doc_335",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 4,
+        "chars": 5095,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_246",
+          "doc_238",
+          "doc_146",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 3410,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_055",
+          "doc_056",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 4618,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_045",
+          "doc_032",
+          "doc_032"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1387,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 2450,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 1,
+        "chars": 2528,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_202"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 1,
+        "chars": 3922,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 3109,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 3187,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 1,
+        "chars": 3948,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_248",
+          "doc_224"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 2,
+        "chars": 4020,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_237",
+          "doc_318",
+          "doc_056"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 1,
+        "chars": 5320,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_129",
+          "doc_335",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 2,
+        "chars": 3786,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_338",
+          "doc_338",
+          "doc_146"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 1,
+        "chars": 5944,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 1,
+        "chars": 4709,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_011",
+          "doc_011",
+          "doc_228",
+          "doc_011"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 3,
+        "chars": 4292,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_136",
+          "doc_332",
+          "doc_022",
+          "doc_072"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 3903,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_044",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 3988,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_047",
+          "doc_051",
+          "doc_251"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 0,
+        "chars": 5930,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_097",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 1,
+        "chars": 4327,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_148",
+          "doc_055",
+          "doc_140",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 4740,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 1,
+        "chars": 2842,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_223",
+          "doc_250"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 3861,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 4045,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "rerank": {
+    "metrics": {
+      "hit1": 23,
+      "hit4": 33,
+      "mrr4": 0.7616,
+      "chars": 2464,
+      "hit3200": 33,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 18,
+        "hit4": 23,
+        "mrr4": 0.8368
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 5,
+        "hit4": 10,
+        "mrr4": 0.6111
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 1431,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 2831,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_005",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 2,
+        "chars": 2734,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1354,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_126",
+          "doc_010",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 1974,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 1,
+        "chars": 2375,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_153",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 2749,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_084",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 1,
+        "chars": 2034,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 2592,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_295",
+          "doc_178",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 2740,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_318",
+          "doc_318",
+          "doc_320"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 2662,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_335",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 1,
+        "chars": 3297,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_246",
+          "doc_246",
+          "doc_069"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 1967,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 3315,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_015",
+          "doc_015"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 2,
+        "chars": 1535,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 2865,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_010",
+          "doc_346"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 3,
+        "chars": 2489,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 2,
+        "chars": 2299,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 2800,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 2154,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_169"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 4,
+        "chars": 3042,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_224",
+          "doc_003",
+          "doc_248",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 1,
+        "chars": 2707,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_056",
+          "doc_318",
+          "doc_318"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 0,
+        "chars": 2479,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_129"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 1,
+        "chars": 3171,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_172",
+          "doc_069",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 2,
+        "chars": 2749,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 2,
+        "chars": 2534,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_281",
+          "doc_011",
+          "doc_011",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 1,
+        "chars": 2633,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_022",
+          "doc_072",
+          "doc_136",
+          "doc_255"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 2640,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_119",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 2777,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_083",
+          "doc_051",
+          "doc_083"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 2,
+        "chars": 2978,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_073",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 3,
+        "chars": 2774,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_055",
+          "doc_140",
+          "doc_148",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 2761,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 2,
+        "chars": 2796,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_226",
+          "doc_226",
+          "doc_226"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 1833,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 2646,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "rerank_parent": {
+    "metrics": {
+      "hit1": 27,
+      "hit4": 33,
+      "mrr4": 0.8171,
+      "chars": 4196,
+      "hit3200": 32,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 21,
+        "hit4": 23,
+        "mrr4": 0.8993
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 6,
+        "hit4": 10,
+        "mrr4": 0.6528
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 2113,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 5025,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_179",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 5855,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1354,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_126",
+          "doc_010",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 2519,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 1,
+        "chars": 5212,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_153",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 4882,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_084",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 1,
+        "chars": 3187,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 4351,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_295",
+          "doc_178",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 5600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_318",
+          "doc_318",
+          "doc_320"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 4674,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_335",
+          "doc_126"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 1,
+        "chars": 5947,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_246",
+          "doc_246",
+          "doc_069"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2911,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 5822,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_015",
+          "doc_015",
+          "doc_005"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1387,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 4951,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_346",
+          "doc_346"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 3,
+        "chars": 2883,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 1,
+        "chars": 5089,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 4492,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 4129,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_169"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 4,
+        "chars": 4583,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_224",
+          "doc_003",
+          "doc_248",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 1,
+        "chars": 5582,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_056",
+          "doc_318",
+          "doc_056"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 0,
+        "chars": 5307,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_129"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 1,
+        "chars": 5468,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_172",
+          "doc_069",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 2,
+        "chars": 5945,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 2,
+        "chars": 3103,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_281",
+          "doc_011",
+          "doc_011",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 1,
+        "chars": 5054,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_022",
+          "doc_072",
+          "doc_136",
+          "doc_255"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 4164,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_119",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 3448,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_083",
+          "doc_051",
+          "doc_300"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 2,
+        "chars": 5371,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_073",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 3,
+        "chars": 4327,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_055",
+          "doc_140",
+          "doc_148",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 4014,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 1,
+        "chars": 4797,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_226",
+          "doc_226",
+          "doc_226"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 3477,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 4045,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "all": {
+    "metrics": {
+      "hit1": 25,
+      "hit4": 31,
+      "mrr4": 0.7616,
+      "chars": 4148,
+      "hit3200": 30,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 20,
+        "hit4": 22,
+        "mrr4": 0.8576
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 5,
+        "hit4": 9,
+        "mrr4": 0.5694
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 606,
+        "hit3200": true,
+        "tags": [
+          "Самозанятые"
+        ],
+        "documents": [
+          "doc_001"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 5025,
+        "hit3200": true,
+        "tags": [
+          "Долги",
+          "Займы"
+        ],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_179",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 5855,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 0,
+        "chars": 3440,
+        "hit3200": false,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_126",
+          "doc_228",
+          "doc_119",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 2519,
+        "hit3200": true,
+        "tags": [
+          "Инфляция"
+        ],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 1,
+        "chars": 5212,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_153",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 4882,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_084",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 1,
+        "chars": 3187,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 4351,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_299",
+          "doc_295",
+          "doc_178",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 5600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_318",
+          "doc_318",
+          "doc_320"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 4674,
+        "hit3200": true,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_335",
+          "doc_126"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 1,
+        "chars": 5947,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_246",
+          "doc_246",
+          "doc_069"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2911,
+        "hit3200": true,
+        "tags": [
+          "Банки",
+          "Самозанятые"
+        ],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 5822,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_015",
+          "doc_015",
+          "doc_005"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1387,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 4951,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_346",
+          "doc_346"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 3,
+        "chars": 2883,
+        "hit3200": true,
+        "tags": [
+          "Инфляция"
+        ],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 1,
+        "chars": 5089,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 4492,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 4129,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_169"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 4,
+        "chars": 4583,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_224",
+          "doc_003",
+          "doc_248",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 1,
+        "chars": 5582,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_056",
+          "doc_318",
+          "doc_056"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 0,
+        "chars": 5307,
+        "hit3200": false,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_129"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 1,
+        "chars": 5468,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_338",
+          "doc_172",
+          "doc_069",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 2,
+        "chars": 5945,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 2,
+        "chars": 3103,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_281",
+          "doc_011",
+          "doc_011",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 1,
+        "chars": 5054,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_022",
+          "doc_072",
+          "doc_136",
+          "doc_255"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 4164,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_119",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 3448,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_065",
+          "doc_083",
+          "doc_051",
+          "doc_300"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 2,
+        "chars": 5371,
+        "hit3200": true,
+        "tags": [
+          "ОСАГО"
+        ],
+        "documents": [
+          "doc_097",
+          "doc_073",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 3,
+        "chars": 4327,
+        "hit3200": true,
+        "tags": [
+          "Банки"
+        ],
+        "documents": [
+          "doc_055",
+          "doc_140",
+          "doc_148",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 4014,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 0,
+        "chars": 2487,
+        "hit3200": false,
+        "tags": [
+          "Займы"
+        ],
+        "documents": [
+          "doc_101",
+          "doc_344",
+          "doc_223",
+          "doc_250"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 3477,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 4045,
+        "hit3200": true,
+        "tags": [
+          "Банки",
+          "Вклады"
+        ],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "guarded": {
+    "metrics": {
+      "hit1": 27,
+      "hit4": 34,
+      "mrr4": 0.8241,
+      "chars": 4176,
+      "hit3200": 32,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 21,
+        "hit4": 24,
+        "mrr4": 0.9097
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 6,
+        "hit4": 10,
+        "mrr4": 0.6528
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 2113,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 5025,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_179",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 5855,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1354,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_126",
+          "doc_010",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 2519,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 1,
+        "chars": 5206,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_153",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 4882,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_084",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 1,
+        "chars": 3187,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 4351,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_295",
+          "doc_178",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 5600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_318",
+          "doc_318",
+          "doc_320"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 4674,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_335",
+          "doc_126"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 1,
+        "chars": 5947,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_246",
+          "doc_246",
+          "doc_069"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2911,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 5822,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_015",
+          "doc_015",
+          "doc_005"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1387,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 4951,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_346",
+          "doc_346"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 3,
+        "chars": 2883,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 1,
+        "chars": 5089,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 4492,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 4129,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_169"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 4,
+        "chars": 4583,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_224",
+          "doc_003",
+          "doc_248",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 1,
+        "chars": 5557,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_056",
+          "doc_318",
+          "doc_237"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 4,
+        "chars": 4671,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 1,
+        "chars": 5468,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_172",
+          "doc_069",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 2,
+        "chars": 5945,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 2,
+        "chars": 3103,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_281",
+          "doc_011",
+          "doc_011",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 1,
+        "chars": 5054,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_022",
+          "doc_072",
+          "doc_136",
+          "doc_255"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 4114,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_119",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 3448,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_083",
+          "doc_051",
+          "doc_300"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 2,
+        "chars": 5371,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_073",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 3,
+        "chars": 4327,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_055",
+          "doc_140",
+          "doc_148",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 4014,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 1,
+        "chars": 4797,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_226",
+          "doc_226",
+          "doc_226"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 3477,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 4045,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  },
+  "advanced": {
+    "metrics": {
+      "hit1": 27,
+      "hit4": 34,
+      "mrr4": 0.8241,
+      "chars": 4164,
+      "hit3200": 32,
+      "false_accepts": 0,
+      "initial": {
+        "n": 24,
+        "hit1": 21,
+        "hit4": 24,
+        "mrr4": 0.9097
+      },
+      "additional": {
+        "n": 12,
+        "hit1": 6,
+        "hit4": 10,
+        "mrr4": 0.6528
+      }
+    },
+    "queries": [
+      {
+        "id": "01",
+        "rank": 1,
+        "chars": 2113,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_214"
+        ]
+      },
+      {
+        "id": "02",
+        "rank": 1,
+        "chars": 5025,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_005",
+          "doc_179",
+          "doc_179"
+        ]
+      },
+      {
+        "id": "03",
+        "rank": 1,
+        "chars": 5855,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007",
+          "doc_007",
+          "doc_007",
+          "doc_007"
+        ]
+      },
+      {
+        "id": "04",
+        "rank": 1,
+        "chars": 1354,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_126",
+          "doc_010",
+          "doc_228"
+        ]
+      },
+      {
+        "id": "05",
+        "rank": 1,
+        "chars": 2519,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "06",
+        "rank": 1,
+        "chars": 5206,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_153",
+          "doc_331",
+          "doc_331"
+        ]
+      },
+      {
+        "id": "07",
+        "rank": 1,
+        "chars": 4882,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_084",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "08",
+        "rank": 1,
+        "chars": 3187,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_149",
+          "doc_331",
+          "doc_149"
+        ]
+      },
+      {
+        "id": "09",
+        "rank": 1,
+        "chars": 4351,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_299",
+          "doc_295",
+          "doc_178",
+          "doc_176"
+        ]
+      },
+      {
+        "id": "10",
+        "rank": 1,
+        "chars": 5600,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_318",
+          "doc_318",
+          "doc_320"
+        ]
+      },
+      {
+        "id": "11",
+        "rank": 1,
+        "chars": 4674,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_335",
+          "doc_335",
+          "doc_126",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "12",
+        "rank": 1,
+        "chars": 5947,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_246",
+          "doc_246",
+          "doc_069"
+        ]
+      },
+      {
+        "id": "13",
+        "rank": 1,
+        "chars": 2911,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_001",
+          "doc_001",
+          "doc_001",
+          "doc_001"
+        ]
+      },
+      {
+        "id": "14",
+        "rank": 1,
+        "chars": 6131,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_005",
+          "doc_015",
+          "doc_045",
+          "doc_015"
+        ]
+      },
+      {
+        "id": "15",
+        "rank": 1,
+        "chars": 1387,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_007"
+        ]
+      },
+      {
+        "id": "16",
+        "rank": 1,
+        "chars": 4951,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_010",
+          "doc_010",
+          "doc_346",
+          "doc_346"
+        ]
+      },
+      {
+        "id": "17",
+        "rank": 3,
+        "chars": 2883,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_016",
+          "doc_016",
+          "doc_016",
+          "doc_016"
+        ]
+      },
+      {
+        "id": "18",
+        "rank": 1,
+        "chars": 5089,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_029",
+          "doc_029",
+          "doc_029",
+          "doc_029"
+        ]
+      },
+      {
+        "id": "19",
+        "rank": 1,
+        "chars": 4492,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_106",
+          "doc_106",
+          "doc_106",
+          "doc_106"
+        ]
+      },
+      {
+        "id": "20",
+        "rank": 1,
+        "chars": 4129,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_149",
+          "doc_331",
+          "doc_149",
+          "doc_169"
+        ]
+      },
+      {
+        "id": "21",
+        "rank": 4,
+        "chars": 4583,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_224",
+          "doc_003",
+          "doc_248",
+          "doc_299"
+        ]
+      },
+      {
+        "id": "22",
+        "rank": 1,
+        "chars": 5557,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_318",
+          "doc_056",
+          "doc_318",
+          "doc_237"
+        ]
+      },
+      {
+        "id": "23",
+        "rank": 4,
+        "chars": 4671,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_119",
+          "doc_281",
+          "doc_126",
+          "doc_335"
+        ]
+      },
+      {
+        "id": "24",
+        "rank": 1,
+        "chars": 5468,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_338",
+          "doc_172",
+          "doc_069",
+          "doc_338"
+        ]
+      },
+      {
+        "id": "25",
+        "rank": 2,
+        "chars": 5945,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_008",
+          "doc_008",
+          "doc_008",
+          "doc_008"
+        ]
+      },
+      {
+        "id": "26",
+        "rank": 2,
+        "chars": 3103,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_281",
+          "doc_011",
+          "doc_011",
+          "doc_119"
+        ]
+      },
+      {
+        "id": "27",
+        "rank": 0,
+        "chars": 0,
+        "hit3200": false,
+        "tags": [],
+        "documents": []
+      },
+      {
+        "id": "28",
+        "rank": 1,
+        "chars": 4292,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_022",
+          "doc_072",
+          "doc_136",
+          "doc_332"
+        ]
+      },
+      {
+        "id": "29",
+        "rank": 0,
+        "chars": 4114,
+        "hit3200": false,
+        "tags": [],
+        "documents": [
+          "doc_044",
+          "doc_190",
+          "doc_119",
+          "doc_044"
+        ]
+      },
+      {
+        "id": "30",
+        "rank": 1,
+        "chars": 3448,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_065",
+          "doc_083",
+          "doc_051",
+          "doc_300"
+        ]
+      },
+      {
+        "id": "31",
+        "rank": 2,
+        "chars": 5371,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_097",
+          "doc_073",
+          "doc_073",
+          "doc_166"
+        ]
+      },
+      {
+        "id": "32",
+        "rank": 3,
+        "chars": 4327,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_055",
+          "doc_140",
+          "doc_148",
+          "doc_327"
+        ]
+      },
+      {
+        "id": "33",
+        "rank": 1,
+        "chars": 4014,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_185",
+          "doc_185",
+          "doc_185",
+          "doc_185"
+        ]
+      },
+      {
+        "id": "34",
+        "rank": 1,
+        "chars": 4797,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_226",
+          "doc_226",
+          "doc_226",
+          "doc_226"
+        ]
+      },
+      {
+        "id": "35",
+        "rank": 1,
+        "chars": 3477,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_314",
+          "doc_314",
+          "doc_314",
+          "doc_314"
+        ]
+      },
+      {
+        "id": "36",
+        "rank": 1,
+        "chars": 4045,
+        "hit3200": true,
+        "tags": [],
+        "documents": [
+          "doc_350",
+          "doc_350",
+          "doc_350",
+          "doc_350"
+        ]
+      }
+    ]
+  }
+}
