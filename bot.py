@@ -11,6 +11,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 from rag_bot.config import settings
+from rag_bot.generator import public_answer
 from rag_bot.pipeline import RAGPipeline
 
 TELEGRAM_MESSAGE_LIMIT = 4096
@@ -45,7 +46,7 @@ async def reload_command(message: Message) -> None:
 async def handle_question(message: Message) -> None:
     await message.bot.send_chat_action(message.chat.id, "typing")
     try:
-        answer = await asyncio.to_thread(pipeline.ask, message.text)
+        answer = public_answer(await asyncio.to_thread(pipeline.ask, message.text))
     except Exception:
         logging.exception("Ошибка при ответе на вопрос")
         answer = "Не получилось ответить: произошла ошибка. Попробуйте позже."

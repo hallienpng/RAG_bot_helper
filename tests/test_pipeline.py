@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 
 from rag_bot.config import Settings
@@ -23,9 +24,31 @@ def test_load_chunks_reads_supported_files(tmp_path: Path):
 def test_pipeline_finds_relevant_fragment_without_llm(tmp_path: Path):
     (tmp_path / "cats.md").write_text("Кошки любят спать на подоконнике и ловить мышей.", encoding="utf-8")
     (tmp_path / "python.md").write_text("Python — язык программирования с динамической типизацией.", encoding="utf-8")
-    pipeline = RAGPipeline(Settings(knowledge_dir=tmp_path, llm_api_key="", top_k=1))
+    pipeline = RAGPipeline(Settings(
+        knowledge_dir=tmp_path, finance_dataset=None, retrieval_mode="tfidf", llm_backend="none",
+        top_k=1, min_score=0.05,
+    ))
 
     answer = pipeline.ask("Где спят кошки?")
 
     assert "cats.md" in answer
     assert "python.md" not in answer
+
+
+def test_pipeline_finds_cleaned_finance_csv_section(tmp_path: Path):
+    dataset = tmp_path / "train_data.csv"
+    with dataset.open("w", encoding="utf-8", newline="") as stream:
+        csv.writer(stream).writerows([
+            ["id", "annotation", "tags", "text"],
+            ["doc_001", "", "[]", "## Страхование\n### Франшиза\n\n**Франшиза** — это часть убытка."],
+            ["doc_002", "", "[]", "## Документы\nДля перевода потребуется паспорт."],
+        ])
+    pipeline = RAGPipeline(Settings(
+        finance_dataset=dataset, retrieval_mode="tfidf", llm_backend="none", top_k=1, min_score=0.05,
+    ))
+
+    answer = pipeline.ask("Что такое франшиза в страховании?")
+
+    assert "[doc_001]" in answer
+    assert "Страхование / Франшиза" in answer
+    assert "Франшиза — это часть убытка." in answer
