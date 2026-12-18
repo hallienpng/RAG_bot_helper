@@ -16,7 +16,7 @@ from openai import OpenAIError
 from pydantic import BaseModel, Field, StringConstraints
 from typing import Annotated
 
-from rag_bot.generator import GENERATION_FAILED, INSUFFICIENT_CONTEXT, public_answer
+from rag_bot.generator import GENERATION_FAILED, GENERATION_TRUNCATED, INSUFFICIENT_CONTEXT, public_answer
 from rag_bot.pipeline import RAGPipeline
 
 app = FastAPI(title="Финансовый помощник")
@@ -92,7 +92,8 @@ def ask(payload: Ask):
                                    **({"tag": payload.tag} if payload.tag else {}))
     except (RuntimeError, OpenAIError) as error:
         raise HTTPException(503, "Модель недоступна. Проверьте конфигурацию и лимиты.") from error
-    status = {INSUFFICIENT_CONTEXT: "unanswered", GENERATION_FAILED: "invalid_citations"}.get(answer, "answered")
+    status = {INSUFFICIENT_CONTEXT: "unanswered", GENERATION_FAILED: "invalid_citations",
+              GENERATION_TRUNCATED: "truncated"}.get(answer, "answered")
     if answer.startswith("Найденные фрагменты базы знаний:"):
         status = "extracts"
     sources = [{"source": h.chunk.source, "section": h.chunk.title, "score": h.score,
@@ -119,7 +120,7 @@ def unanswered():
     with database() as conn:
         conn.row_factory = sqlite3.Row
         return [dict(row) for row in conn.execute(
-            "SELECT id,question,status FROM queries WHERE status IN ('unanswered','invalid_citations') "
+            "SELECT id,question,status FROM queries WHERE status IN ('unanswered','invalid_citations','truncated') "
             "ORDER BY rowid DESC LIMIT 100")]
 
 
