@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+
 def configure(root: Path, key: str) -> None:
     if not re.fullmatch(r"sk-or-[A-Za-z0-9_-]+", key):
         raise ValueError("Проверьте формат ключа OpenRouter.")
@@ -28,16 +29,27 @@ def configure(root: Path, key: str) -> None:
         if line.partition("=")[0].strip().removeprefix("export ") not in values:
             lines.append(line)
     lines.extend(f"{name}={value}" for name, value in values.items())
-    # Временный файл имеет права 0600 и попадает под правило .env.* в .gitignore.
-    with tempfile.NamedTemporaryFile(dir=root, prefix=".env.", delete=False,
-                                     mode="w", encoding="utf-8") as stream:
-        tmp = Path(stream.name)
-        try:
+
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=root,
+            prefix=".env.",
+            delete=False,
+            mode="w",
+            encoding="utf-8",
+        ) as stream:
+            tmp = Path(stream.name)
             stream.write("\n".join(lines) + "\n")
             stream.flush()
-            os.replace(tmp, target)
-        finally:
+
+        # Временный файл уже закрыт — теперь Windows разрешит замену.
+        os.replace(tmp, target)
+        tmp = None
+    finally:
+        if tmp is not None:
             tmp.unlink(missing_ok=True)
+
 
 
 if __name__ == "__main__":

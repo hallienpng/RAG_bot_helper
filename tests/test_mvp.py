@@ -1,3 +1,4 @@
+import os
 from types import SimpleNamespace
 
 import pytest
@@ -113,7 +114,8 @@ def test_local_configuration(tmp_path):
     assert "TOP_K=4" in text and "LLM_BACKEND=openai" in text
     assert "LLM_MODEL=openrouter/free" in text
     assert "old" not in text and text.count("LLM_API_KEY=") == 1
-    assert env.stat().st_mode & 0o077 == 0
+    if os.name != "nt":
+        assert env.stat().st_mode & 0o077 == 0
 
 
 def test_mint_chat_assets():

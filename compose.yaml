@@ -26,6 +26,9 @@ services:
       KEEP_BEST: ${KEEP_BEST:-1}
       CANDIDATE_K: ${CANDIDATE_K:-30}
       LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-60}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+      LLM_PROMPT: ${LLM_PROMPT:-system.md}
       OLLAMA_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
       LLM_BACKEND: ${LLM_BACKEND:-openai}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}

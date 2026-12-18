@@ -1,7 +1,7 @@
-"""Генерация ответа по найденным фрагментам с указанием источников."""
+"""Генерация ответа по найденным фрагментам с проверкой ссылок на источники."""
 
 import re
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from openai import OpenAI
@@ -11,17 +11,114 @@ from rag_bot.retriever import SearchResult
 
 INSUFFICIENT_CONTEXT = "В базе знаний недостаточно данных для ответа на этот вопрос."
 GENERATION_FAILED = "Не удалось подтвердить ответ. Попробуйте уточнить вопрос."
-PROMPT_FILE = Path(__file__).with_name("prompts") / "system.md"
-CITATION = re.compile(r"\[(\d{1,4})\]")
+GENERATION_TRUNCATED = "Ответ получился слишком длинным и был прерван. Попробуйте задать вопрос короче или по частям."
+EXTRACTS_HEADER = "Найденные фрагменты базы знаний:"
+PROMPTS_DIR = Path(__file__).with_name("prompts")
+PROMPT_FILE = PROMPTS_DIR / "system.md"
+
+# Служебный ответ модели при отказе. «НЕТ» оставлен для промпта v1: только заглавными
+# и отдельным словом, чтобы обычный ответ «Нет, достаточно…» не считался отказом.
+REFUSAL_TOKEN = "NO_ANSWER"
+LEGACY_REFUSAL = re.compile(r"НЕТ(?![А-Яа-яЁё])")
+# Абзац, которым модель отмечает часть вопроса без данных. Ссылка в нём не нужна.
+NO_DATA_PREFIX = "В базе знаний нет данных"
+
+# Номера фрагментов: [1], [1, 2], [1-3]. Не больше двух цифр, поэтому [2023] не ссылка.
+CITATION = re.compile(r"\[(\d{1,2}(?:\s*[,\-–]\s*\d{1,2})*)\]")
+SOURCES_SECTION = "\n\nИсточники\n"
+MODEL_SOURCES = re.compile(r"(?im)^\s*[*# ]*источники?\s*[:*]")
+
+STATUS_ANSWERED = "answered"
+STATUS_UNANSWERED = "unanswered"
+STATUS_INVALID = "invalid_citations"
+STATUS_TRUNCATED = "truncated"
+STATUS_EXTRACTS = "extracts"
+
+
+class ProviderError(RuntimeError):
+    """Провайдер вернул ответ без текста. API превращает это в 503."""
+
+
+@dataclass(frozen=True)
+class Generation:
+    text: str
+    status: str
+    model: str | None = None
+    finish_reason: str | None = None
+    raw: str | None = None  # исходный текст модели для разбора ошибок
+
+
+def _citation_numbers(text: str) -> list[int]:
+    """Номера из одиночных, перечисленных и диапазонных ссылок. Неверный диапазон даёт 0."""
+    numbers = []
+    for match in CITATION.finditer(text):
+        for part in match[1].split(","):
+            bounds = [int(value) for value in re.split(r"\s*[\-–]\s*", part.strip())]
+            if len(bounds) == 1:
+                numbers.append(bounds[0])
+            elif bounds[0] <= bounds[1]:
+                numbers.extend(range(bounds[0], bounds[1] + 1))
+            else:
+                numbers.append(0)
+    return list(dict.fromkeys(numbers))
+
+
+def _strip_model_sources(text: str) -> str:
+    """Убирает список источников, если модель всё же его написала."""
+    return MODEL_SOURCES.split(text, maxsplit=1)[0].strip()
+
+
+def _paragraphs(text: str) -> list[str]:
+    """Абзацы ответа. Строка только со ссылками присоединяется к предыдущему абзацу."""
+    result = []
+    for paragraph in re.split(r"\n\s*\n", text):
+        paragraph = paragraph.strip()
+        if not paragraph:
+            continue
+        if result and not CITATION.sub("", paragraph).strip(" .,;"):
+            result[-1] += " " + paragraph
+        else:
+            result.append(paragraph)
+    return result
+
+
+def is_refusal(text: str) -> bool:
+    text = text.strip().strip("*_ ").strip()
+    return (text.startswith(REFUSAL_TOKEN) or text.startswith(INSUFFICIENT_CONTEXT)
+            or LEGACY_REFUSAL.match(text) is not None)
+
+
+def check_answer(text: str, results_count: int) -> tuple[str, list[int]]:
+    """Возвращает статус и номера ссылок. Каждый содержательный абзац должен ссылаться на фрагмент."""
+    text = _strip_model_sources(text)
+    if is_refusal(text):
+        return STATUS_UNANSWERED, []
+    paragraphs = _paragraphs(text)
+    claims = [p for p in paragraphs if not p.startswith(NO_DATA_PREFIX)]
+    if not claims:
+        return STATUS_UNANSWERED, []
+    numbers = _citation_numbers(text)
+    if not numbers or any(not 1 <= number <= results_count for number in numbers):
+        return STATUS_INVALID, numbers
+    if any(not CITATION.search(paragraph) for paragraph in claims):
+        return STATUS_INVALID, numbers
+    return STATUS_ANSWERED, numbers
 
 
 def public_answer(answer: str) -> str:
-    """Скрывает служебную разметку, сохраняя исходный ответ для оценки."""
-    text = answer.partition("\n\nИсточники\n")[0]
-    if text.startswith("Найденные фрагменты базы знаний:"):
+    """Скрывает служебные ссылки и список источников, сохраняя абзацы."""
+    text = answer.partition(SOURCES_SECTION)[0]
+    if text.startswith(EXTRACTS_HEADER):
         return re.sub(r"(?m)^• \[[^\n]+?\]\n", "• ", text)
-    text = re.split(r"(?im)^\s*[*# ]*источники?\s*[:*]", text, maxsplit=1)[0]
-    return re.sub(r"[ \t]+([.,!?])", r"\1", re.sub(r"[ \t]*\[\d{1,4}\]", "", text)).strip()
+    text = _strip_model_sources(text)
+    # [^\S\n] — любой пробел, кроме перевода строки, включая неразрывные (модели ставят U+202F перед ссылкой).
+    text = re.sub(r"[^\S\n]*" + CITATION.pattern, "", text)
+    text = re.sub(r"[^\S\n]+([.,!?;:])", r"\1", text)
+    text = re.sub(r"[^\S\n]{2,}", " ", text)
+    text = re.sub(r"(?m)[^\S\n]+$", "", text)
+    # Ссылка могла стоять вместо финальной точки: «…платежей [1]».
+    text = re.sub(r"(?m)([\w»)])$", r"\1.", text)
+    return text.strip()
 
 
 def focus_definition(question: str, hits: list[SearchResult]) -> list[SearchResult]:
@@ -58,6 +155,7 @@ class Generator:
     def __init__(
         self, api_key: str, base_url: str | None, model: str, temperature: float,
         backend: str = "openai", ollama_url: str = "http://127.0.0.1:11434",
+        timeout: float = 60, max_retries: int = 1, prompt_file: Path | None = None,
     ):
         if backend not in {"openai", "ollama", "none"}:
             raise ValueError("LLM_BACKEND должен быть openai, ollama или none.")
@@ -65,52 +163,82 @@ class Generator:
         self.temperature = temperature
         self.backend = backend
         self.ollama_url = ollama_url
-        self.client = OpenAI(api_key=api_key, base_url=base_url, timeout=20, max_retries=0) if backend == "openai" and api_key else None
+        self.prompt_file = prompt_file
+        self.client = (OpenAI(api_key=api_key, base_url=base_url, timeout=timeout, max_retries=max_retries)
+                       if backend == "openai" and api_key else None)
+
+    def system_prompt(self) -> str:
+        # Модульный PROMPT_FILE читается при каждом вызове, чтобы правка промпта не требовала перезапуска.
+        return (self.prompt_file or PROMPT_FILE).read_text(encoding="utf-8").strip()
 
     def answer(self, question: str, results: list[SearchResult]) -> str:
         return self.with_history(question, results, [])
 
     def with_history(self, question: str, results: list[SearchResult], history: list[tuple[str, str]]) -> str:
+        return self.generate(question, results, history).text
+
+    def generate(self, question: str, results: list[SearchResult],
+                 history: list[tuple[str, str]] = ()) -> Generation:
         if not results:
-            return INSUFFICIENT_CONTEXT
+            return Generation(INSUFFICIENT_CONTEXT, STATUS_UNANSWERED)
         if self.backend != "ollama" and self.client is None:
-            return self._fallback_answer(results)
+            return Generation(self._fallback_answer(results), STATUS_EXTRACTS)
 
         messages = [
-            {"role": "system", "content": PROMPT_FILE.read_text(encoding="utf-8").strip()},
-            *[{"role": role, "content": text} for role, text in history[-4:]],
+            {"role": "system", "content": self.system_prompt()},
+            *[{"role": role, "content": text} for role, text in list(history)[-4:]],
             {"role": "user", "content": f"Фрагменты базы:\n{build_context(results)}\n\nВопрос: {question}"},
         ]
-        if self.backend == "ollama":
-            response = request(self.ollama_url, "chat", {
-                "model": self.model, "messages": messages, "stream": False, "think": False,
-                "options": {"temperature": self.temperature, "num_ctx": 6144, "num_predict": 640, "seed": 42},
-            })
-            if response.get("done_reason") == "length":
-                return GENERATION_FAILED
-            text = response["message"].get("content", "")
-        else:
-            completion = self.client.chat.completions.create(
-                model=self.model, temperature=self.temperature, messages=messages,
-            )
-            text = completion.choices[0].message.content or ""
+        text, model, finish_reason = self._complete(messages)
+        if finish_reason == "length":
+            return Generation(GENERATION_TRUNCATED, STATUS_TRUNCATED, model, finish_reason, text)
 
-        text = text.strip()
-        if re.fullmatch(r"НЕТ[.!]?", text.strip("* "), re.I) or INSUFFICIENT_CONTEXT in text:
-            return INSUFFICIENT_CONTEXT
-        numbers = list(dict.fromkeys(int(match) for match in CITATION.findall(text)))
-        if not numbers or any(number < 1 or number > len(results) for number in numbers):
-            return GENERATION_FAILED
+        raw = text
+        text = _strip_model_sources(text)
+        status, numbers = check_answer(text, len(results))
+        if status == STATUS_UNANSWERED:
+            return Generation(INSUFFICIENT_CONTEXT, status, model, finish_reason, raw)
+        if status == STATUS_INVALID:
+            return Generation(GENERATION_FAILED, status, model, finish_reason, raw)
         references = []
         for number in numbers:
             chunk = results[number - 1].chunk
             title = f" — {chunk.title}" if chunk.title else ""
             references.append(f"[{number}] {chunk.source}{title}")
-        return f"{text}\n\nИсточники\n" + "\n".join(references)
+        return Generation(f"{text}{SOURCES_SECTION}" + "\n".join(references), status, model, finish_reason, raw)
+
+    def _complete(self, messages: list[dict]) -> tuple[str, str | None, str | None]:
+        """Возвращает текст, фактическую модель и причину остановки."""
+        if self.backend == "ollama":
+            response = request(self.ollama_url, "chat", {
+                "model": self.model, "messages": messages, "stream": False, "think": False,
+                "options": {"temperature": self.temperature, "num_ctx": 6144, "num_predict": 640, "seed": 42},
+            })
+            text = (response.get("message") or {}).get("content") or ""
+            reason = response.get("done_reason")
+            if not text.strip() and reason != "length":
+                raise ProviderError("Ollama вернула пустой ответ.")
+            return text, response.get("model", self.model), reason
+
+        completion = self.client.chat.completions.create(
+            model=self.model, temperature=self.temperature, messages=messages,
+        )
+        choices = getattr(completion, "choices", None)
+        choice = choices[0] if choices else None
+        message = getattr(choice, "message", None)
+        text = getattr(message, "content", None)
+        reason = getattr(choice, "finish_reason", None)
+        model = getattr(completion, "model", None) or self.model
+        if reason == "length":
+            return text or "", model, reason
+        if not isinstance(text, str) or not text.strip():
+            # OpenRouter иногда отвечает 200 с ошибкой внутри и без choices.
+            raise ProviderError("Провайдер LLM вернул ответ без текста.")
+        return text, model, reason
 
     @staticmethod
     def _fallback_answer(results: list[SearchResult]) -> str:
-        parts = ["Найденные фрагменты базы знаний:"]
+        parts = [EXTRACTS_HEADER]
         for result in results:
             parts.append(f"• [{result.chunk.source}]\n{result.chunk.content}")
         return "\n\n".join(parts)

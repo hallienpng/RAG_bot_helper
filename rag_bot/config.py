@@ -39,6 +39,11 @@ class Settings:
     llm_backend: str = os.getenv("LLM_BACKEND", "openai")
     llm_model: str = os.getenv("LLM_MODEL", "qwen3:4b-instruct" if llm_backend == "ollama" else "openrouter/free")
     llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0"))
+    # Секунды ожидания ответа и число повторов при сетевой ошибке (OpenAI-совместимый API).
+    llm_timeout: float = float(os.getenv("LLM_TIMEOUT", "60"))
+    llm_max_retries: int = int(os.getenv("LLM_MAX_RETRIES", "1"))
+    # Файл системного промпта из rag_bot/prompts. system.md — рабочая версия, system_v1.md — прежняя.
+    llm_prompt: str = os.getenv("LLM_PROMPT", "system.md")
 
     # Telegram
     telegram_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
