@@ -54,6 +54,11 @@ def oracle_hits(chunks, case: dict) -> list[SearchResult]:
     return hits
 
 
+def case_sources(case: dict) -> list[str]:
+    """ID статей из эталона: несколько пишутся через «;», пусто — ответа в базе нет."""
+    return [item.strip() for item in case["source"].split(";") if item.strip()]
+
+
 def cited_sources(answer: str) -> list[str]:
     """ID статей из служебного списка источников внутреннего ответа."""
     section = answer.partition(SOURCES_SECTION)[2]
@@ -96,7 +101,8 @@ def run_experiment(settings: Settings, generator: Generator, *, mode: str = "ora
             raise ValueError(f"В {gold_path.name} нет вопросов {unknown}")
         cases = [case for case in cases if case["id"] in only]
     chunks = load_finance_chunks(dataset_path, settings.chunk_size, settings.chunk_overlap)
-    prepared = [(case, oracle_hits(chunks, case)) for case in cases]  # проверка цитат до запросов к API
+    # Цитаты нужны только режиму oracle и проверяются до запросов к API.
+    prepared = [(case, oracle_hits(chunks, case) if mode == "oracle" else []) for case in cases]
 
     config = {
         "mode": mode, "backend": settings.llm_backend, "requested_model": settings.llm_model,
@@ -122,8 +128,12 @@ def run_experiment(settings: Settings, generator: Generator, *, mode: str = "ora
                 else:
                     hits = pipeline.retrieve(case["question"])
                     record["retrieved_sources"] = [hit.chunk.source for hit in hits]
+                    sources = case_sources(case)
+                    record["source_retrieved"] = any(
+                        hit.chunk.source in sources for hit in hits) if sources else None
                     record["evidence_retrieved"] = any(
-                        hit.chunk.source == case["source"] and case["evidence"] in hit.chunk.text for hit in hits)
+                        hit.chunk.source in sources and case["evidence"] in hit.chunk.text
+                        for hit in hits) if case["evidence"] else None
                 while True:
                     attempts += 1
                     started = perf_counter()  # время ответа без ожидания лимита
@@ -139,7 +149,8 @@ def run_experiment(settings: Settings, generator: Generator, *, mode: str = "ora
                               finish_reason=result.finish_reason, response=result.text,
                               raw_response=getattr(result, "raw", None),
                               answer=public_answer(result.text),
-                              source_cited=case["source"] in cited_sources(result.text), error=None)
+                              source_cited=any(item in cited_sources(result.text) for item in case_sources(case))
+                              if case_sources(case) else None, error=None)
             except Exception as error:  # сбой провайдера учитывается отдельно от содержательных ошибок
                 record.update(status="error", actual_model=None, finish_reason=None, response="", raw_response=None,
                               answer="", source_cited=False, error=f"{type(error).__name__}: {error}"[:300])

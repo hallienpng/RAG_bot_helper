@@ -151,6 +151,14 @@ def build_context(results: list[SearchResult]) -> str:
     return "\n\n---\n\n".join(f"[{number}]\n{result.chunk.content}" for number, result in enumerate(results, 1))
 
 
+# gpt-oss иногда ставит ссылки в «толстых» скобках: 【1】 или 【1†L3-L5】.
+WIDE_CITATION = re.compile(r"【\s*(\d{1,2}(?:\s*[,\-–]\s*\d{1,2})*)\s*(?:†[^】]*)?】")
+
+
+def _normalize_citations(text: str) -> str:
+    return WIDE_CITATION.sub(r"[\1]", text)
+
+
 class Generator:
     def __init__(
         self, api_key: str, base_url: str | None, model: str, temperature: float,
@@ -194,7 +202,7 @@ class Generator:
             return Generation(GENERATION_TRUNCATED, STATUS_TRUNCATED, model, finish_reason, text)
 
         raw = text
-        text = _strip_model_sources(text)
+        text = _strip_model_sources(_normalize_citations(text))
         status, numbers = check_answer(text, len(results))
         if status == STATUS_UNANSWERED:
             return Generation(INSUFFICIENT_CONTEXT, status, model, finish_reason, raw)
