@@ -186,3 +186,12 @@ def test_raw_model_text_is_kept_for_rejected_answer():
 ])
 def test_public_answer_cleans_spaces_and_final_period(answer, expected):
     assert public_answer(answer) == expected
+
+
+# gpt-oss иногда ставит ссылки в скобках 【n】: такой ответ не должен скрываться.
+@pytest.mark.parametrize("text", ["Ответ 【1】.", "Ответ【1†L3-L5】."])
+def test_wide_brackets_are_citations(text):
+    result = model_returning(text).generate("Вопрос", HITS)
+    assert result.status == "answered"
+    assert result.text.endswith("Источники\n[1] doc_1")
+    assert result.raw == text
