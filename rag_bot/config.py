@@ -47,6 +47,7 @@ class Settings:
 
     # Telegram
     telegram_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    rag_api_url: str = os.getenv("RAG_API_URL", "http://127.0.0.1:8000")
 
 
 settings = Settings()
