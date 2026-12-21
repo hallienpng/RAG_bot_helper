@@ -1,12 +1,13 @@
 """Связка модулей: загрузка → поиск → генерация. Этим классом пользуются все интерфейсы."""
 
+import re
 from threading import Lock
 
 from rag_bot.advanced import AdvancedRetriever
 from rag_bot.reranker import CrossEncoder
 from rag_bot.config import Settings, settings as default_settings
 from rag_bot.finance_data import load_annotations, load_finance_chunks
-from rag_bot.generator import Generator, focus_definition
+from rag_bot.generator import PROMPTS_DIR, Generator, focus_definition
 from rag_bot.loader import Chunk, load_chunks
 from rag_bot.ollama import OllamaEmbedder
 from rag_bot.retriever import ArticleRetriever, FaissRetriever, HybridRetriever, TfidfRetriever
@@ -23,6 +24,9 @@ class RAGPipeline:
             temperature=settings.llm_temperature,
             backend=settings.llm_backend,
             ollama_url=settings.ollama_url,
+            timeout=settings.llm_timeout,
+            max_retries=settings.llm_max_retries,
+            prompt_file=prompt_path(settings.llm_prompt),
         )
         self.reload()
 
@@ -40,17 +44,43 @@ class RAGPipeline:
     def ask(self, question: str) -> str:
         return self.respond(question, [])[0]
 
-    def respond(self, question: str, history: list[tuple[str, str]], *, tag: str | None = None):
-        previous = next((text for role, text in reversed(history) if role == "user"), "")
-        followup = question.lower().startswith(("а ", "и ", "тогда ", "при этом ", "а если "))
-        query = f"{previous} {question}" if previous and followup else question
+    def retrieve(self, question: str, history: list[tuple[str, str]] = (), *, tag: str | None = None):
+        """Фрагменты для генерации. Для уточнения к запросу добавляется предыдущий вопрос."""
+        previous = next((text for role, text in reversed(list(history)) if role == "user"), "")
+        query = f"{previous} {question}" if previous and is_followup(question) else question
         retriever = self.retriever
         if tag and tag not in getattr(retriever, "tags", []):
             raise ValueError("Тег отсутствует в текущем индексе")
         results = retriever.search(query, self.settings.top_k, self.settings.min_score,
                                    **({"tag": tag} if tag else {}))
-        results = focus_definition(question, results)
+        return focus_definition(question, results)
+
+    def respond(self, question: str, history: list[tuple[str, str]], *, tag: str | None = None):
+        results = self.retrieve(question, history, tag=tag)
         return self.generator.with_history(question, results, history), results
+
+
+FOLLOWUP_START = re.compile(r"^(?:а|и|ну а|ну и|тогда|при этом|также|еще|ещё|кстати)\b", re.I)
+# Местоимения, которые без предыдущего вопроса не дают понять, о чём речь.
+ANAPHORA = re.compile(
+    r"\b(?:он|она|оно|они|его|ее|её|их|него|нее|неё|них|нему|ней|ним|нём|нем|"
+    r"этот|эта|это|эти|этого|этой|этим|этих|этом|там|тут)\b", re.I)
+
+
+def is_followup(question: str) -> bool:
+    """Уточнение: начинается с союза или это короткий вопрос с местоимением вместо предмета."""
+    text = question.strip()
+    if FOLLOWUP_START.match(text):
+        return True
+    return len(re.findall(r"\w+", text)) <= 8 and ANAPHORA.search(text) is not None
+
+
+def prompt_path(name: str):
+    """Файл промпта только из каталога rag_bot/prompts."""
+    path = (PROMPTS_DIR / name).resolve()
+    if path.parent != PROMPTS_DIR.resolve() or path.suffix != ".md" or not path.is_file():
+        raise ValueError(f"LLM_PROMPT должен указывать на .md файл в {PROMPTS_DIR}")
+    return path
 
 
 def build_retriever(chunks: list[Chunk], config: Settings) -> ArticleRetriever | TfidfRetriever | FaissRetriever | HybridRetriever:

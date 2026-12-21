@@ -1,27 +1,14 @@
-"""Прогон для ручной проверки. Эталоны и подсказки в модель не отправляются."""
+"""Прогон 12 эталонных вопросов через полный пайплайн. Оставлен для совместимости с инструкциями.
 
-import csv
-import json
-from pathlib import Path
-from time import perf_counter
+Подробные режимы и сравнение версий промпта: python -m rag_bot.evaluate_generation --help
+"""
 
-from rag_bot.pipeline import RAGPipeline
+from rag_bot.evaluate_generation import main as evaluate
 
 
-def main():
-    pipeline = RAGPipeline()
-    with Path("evaluation/gold.csv").open(encoding="utf-8") as file:
-        for case in csv.DictReader(file):
-            evidence = [c for c in pipeline.retriever.chunks
-                        if c.source == case["source"] and case["evidence"] in c.text]
-            if not evidence:
-                raise ValueError(f"В корпусе нет подтверждения для {case['id']}")
-            start = perf_counter()
-            answer = pipeline.ask(case["question"])
-            print(json.dumps({"id": case["id"], "response": answer,
-                              "seconds": round(perf_counter() - start, 2),
-                              "source_in_answer": case["source"] in answer}, ensure_ascii=False), flush=True)
+def main() -> int:
+    return evaluate(["run", "--mode", "pipeline", "--label", "check"])
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
