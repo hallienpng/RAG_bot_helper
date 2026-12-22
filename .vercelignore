@@ -1,0 +1,14 @@
+/*
+!/app.py
+!/bot.py
+!/rag_bot
+!/rag_bot/**
+!/knowledge_base
+!/knowledge_base/**
+!/requirements.txt
+!/vercel.json
+!/data
+/data/*
+!/data/train_data.csv
+**/__pycache__/
+**/*.pyc

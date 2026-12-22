@@ -16,6 +16,7 @@ __pycache__/
 # Файлы и настройки IDE
 .vscode/
 .idea/
+.vercel/
 
 # Переменные окружения и секреты
 .env
@@ -62,3 +63,5 @@ venv/
 .env
 .env.*
 !.env.example
+.vercel
+.env*

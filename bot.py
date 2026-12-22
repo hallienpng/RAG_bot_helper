@@ -7,6 +7,7 @@
 
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 
 import httpx
 from aiogram import Bot, Dispatcher, F
@@ -77,13 +78,15 @@ async def start(message: Message) -> None:
 @dp.message(Command("help"))
 async def help_command(message: Message) -> None:
     await message.answer(
-        "Я отправляю ваш вопрос на сервер ответов и показываю полученный ответ.\n"
-        "Сервер запускается командой: uvicorn rag_bot.api:app --host 127.0.0.1 --port 8000"
+        "Задайте вопрос о финансах, например «Что такое счёт эскроу?».\n"
+        "Я поищу ответ в базе знаний."
     )
 
 
 @dp.message(F.text)
-async def handle_question(message: Message) -> None:
+async def handle_question(
+    message: Message, answer_question: Callable[[str], Awaitable[str]] = fetch_answer
+) -> None:
     question = message.text or ""
     if not question.strip():
         return
@@ -92,7 +95,7 @@ async def handle_question(message: Message) -> None:
         return
     await message.bot.send_chat_action(message.chat.id, "typing")
     try:
-        answer = await fetch_answer(question)
+        answer = await answer_question(question)
     except RAGAPIError as error:
         await message.answer(error.user_message)
         return

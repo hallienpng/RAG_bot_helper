@@ -14,3 +14,4 @@ onnxruntime>=1.23,<2
 tokenizers>=0.21,<1
 snowballstemmer>=3,<4
 aiogram>=3,<4
+psycopg[binary]>=3.2,<4
