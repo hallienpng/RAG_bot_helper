@@ -1,6 +1,7 @@
 """Локальный API для Open WebUI и самостоятельных клиентов."""
 
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -23,6 +24,10 @@ app = FastAPI(title="Финансовый помощник")
 DB = Path("data/chat.sqlite3")
 MODEL = "finance-rag"
 Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+QUERIES_SCHEMA = """CREATE TABLE IF NOT EXISTS queries (
+    id TEXT PRIMARY KEY, created INTEGER, question TEXT, answer TEXT,
+    sources TEXT, elapsed_ms INTEGER, status TEXT, rating INTEGER
+)"""
 
 
 WEB = Path(__file__).with_name("web")
@@ -41,16 +46,40 @@ def pipeline():
 
 @contextmanager
 def database():
+    url = os.getenv("DATABASE_URL")
+    if url:
+        import psycopg
+
+        prepare_postgres(url)
+        with psycopg.connect(url, connect_timeout=10) as conn:
+            yield conn
+        return
+    if os.getenv("VERCEL") == "1":
+        raise RuntimeError("На Vercel требуется DATABASE_URL.")
     DB.parent.mkdir(exist_ok=True, parents=True)
     conn = sqlite3.connect(DB)
     try:
         with conn:
-            conn.execute("""CREATE TABLE IF NOT EXISTS queries (
-                id TEXT PRIMARY KEY, created INTEGER, question TEXT, answer TEXT,
-                sources TEXT, elapsed_ms INTEGER, status TEXT, rating INTEGER)""")
+            conn.execute(QUERIES_SCHEMA)
             yield conn
     finally:
         conn.close()
+
+
+@lru_cache(maxsize=1)
+def prepare_postgres(url: str) -> None:
+    import psycopg
+
+    with psycopg.connect(url, connect_timeout=10) as conn:
+        # Несколько экземпляров функции могут одновременно создавать таблицу.
+        conn.execute("SELECT pg_advisory_xact_lock(44020601)")
+        conn.execute(QUERIES_SCHEMA)
+
+
+def execute_query(conn, query: str, values: tuple):
+    if not isinstance(conn, sqlite3.Connection):
+        query = query.replace("?", "%s")
+    return conn.execute(query, values)
 
 
 class Message(BaseModel):
@@ -101,16 +130,17 @@ def ask(payload: Ask):
     key = uuid.uuid4().hex
     elapsed = round((time.monotonic() - started) * 1000)
     with database() as conn:
-        conn.execute("INSERT INTO queries VALUES (?,?,?,?,?,?,?,NULL)",
-                     (key, int(time.time()), payload.question, answer,
-                      json.dumps(sources, ensure_ascii=False), elapsed, status))
+        execute_query(conn, "INSERT INTO queries VALUES (?,?,?,?,?,?,?,NULL)",
+                      (key, int(time.time()), payload.question, answer,
+                       json.dumps(sources, ensure_ascii=False), elapsed, status))
     return dict(id=key, answer=public_answer(answer), elapsed_ms=elapsed, status=status)
 
 
 @app.post("/feedback")
 def feedback(payload: Feedback):
     with database() as conn:
-        if not conn.execute("UPDATE queries SET rating=? WHERE id=?", (payload.rating, payload.id)).rowcount:
+        if not execute_query(conn, "UPDATE queries SET rating=? WHERE id=?",
+                             (payload.rating, payload.id)).rowcount:
             raise HTTPException(404, "Запрос не найден")
     return {"ok": True}
 
@@ -118,10 +148,11 @@ def feedback(payload: Feedback):
 @app.get("/unanswered")
 def unanswered():
     with database() as conn:
-        conn.row_factory = sqlite3.Row
-        return [dict(row) for row in conn.execute(
-            "SELECT id,question,status FROM queries WHERE status IN ('unanswered','invalid_citations','truncated') "
-            "ORDER BY rowid DESC LIMIT 100")]
+        order = "rowid DESC" if isinstance(conn, sqlite3.Connection) else "created DESC, id DESC"
+        rows = conn.execute("SELECT id,question,status FROM queries "
+                            "WHERE status IN ('unanswered','invalid_citations','truncated') "
+                            f"ORDER BY {order} LIMIT 100")
+        return [dict(id=key, question=question, status=status) for key, question, status in rows]
 
 
 @app.post("/reload")
